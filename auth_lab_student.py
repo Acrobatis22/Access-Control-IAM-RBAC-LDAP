@@ -63,8 +63,37 @@ def password_entropy_bits(password: str) -> float:
       - +48 αν περιέχει μη-ASCII χαρακτήρες (π.χ. ελληνικά)
     Για κενή συμβολοσειρά επιστρέφει 0.0.
     """
-    raise NotImplementedError("TODO: [ΦΟΙΤΗΤΗΣ]")
 
+    if not password:
+        return 0.0
+
+    lower = False
+    upper = False
+    digit = False
+    ascii_sym = False
+    non_ascii = False
+
+    for character in password:
+        if 'a' <= character <= 'z':
+            lower = True
+        elif 'A' <= character <= 'Z':
+            upper = True
+        elif '0' <= character <= '9':
+            digit = True
+        elif ord(character) < 128:
+            ascii_sym = True
+        else:
+            non_ascii = True
+
+    pool_size = (
+        (26 if lower else 0)
+        + (26 if upper else 0)
+        + (10 if digit else 0)
+        + (33 if ascii_sym else 0)
+        + (48 if non_ascii else 0)
+    )
+
+    return len(password) * math.log2(pool_size)
 
 # -----------------------------------------------------------------------------
 # Άσκηση 1.2: Έλεγχος πολιτικής συνθηματικού κατά NIST SP 800-63B-4
@@ -80,7 +109,19 @@ def validate_password_nist(
          πρόσβασης — passphrases — μόνο με πεζά γράμματα και κενά).
     Επιστρέφει (True, μήνυμα) ή (False, αιτιολογία).
     """
-    raise NotImplementedError("TODO: [ΦΟΙΤΗΤΗΣ]")
+    if len(password) < min_length:
+        return (
+            False,
+            f"Το συνθηματικό πρέπει να έχει τουλάχιστον {min_length} χαρακτήρες",
+        )
+    normalized_blocked = {item.lower() for item in blocked_set}
+    if password.lower() in normalized_blocked:
+        return (
+            False,
+            "Το συνθηματικό περιλαμβάνεται σε λίστα κοινών/παραβιασμένων κωδικών",
+        )
+
+    return (True, "Έγκυρο")
 
 
 # =============================================================================
