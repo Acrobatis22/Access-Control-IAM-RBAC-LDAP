@@ -1,0 +1,4 @@
+chal1:555dd1a62cfa97c13d920e5cb4349e18fe0c53224a11517e4734a7e8187afd6b
+chal2:7c5da6876d8c05ca7b1f3f4aa8404aa1
+chal3:88cf91a1aef212f3c2cd12406983427d
+chal4:$6$chal4salt$91Mdpi7FaUfskhXrcwXzofrNchCBQtbGRytDEHNBHun4OL.hUCyx8iTV4kp3HhjeSX.dEq1NU6Wn56kRrjaQo.

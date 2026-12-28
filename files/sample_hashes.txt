@@ -1,0 +1,7 @@
+alice:6b1628b016dff46e6fa35684be6acc96
+bob:6b1628b016dff46e6fa35684be6acc96
+charlie:54ea39af9e661f80bf70d20cec65edf0
+diana:a09c66b341d96c90d9e0babb4e7d30374bec241be88e459b1aae63f12379bf2a
+eve:$6$lab4salt$1hiPVCCgjrhgqSnLstOH9wbkaXiS48NqOzVjx3Dw8lo70Bgn4hkHO41VShFbPJ73ZqcYBHhtlySOQRu8DW2r6/
+frank:$2b$12$KfX5rnchSqXBiGS9QbxYTubDB2C5wn5DL0aPmgDNBCVs55YoMxze.
+grace:$argon2id$v=19$m=65536,t=3,p=4$Ddsn5o7OFs+cFUdI7uyBWA$+s6FvpTxxpKlqpCtKfVmiu/Lz8XTYEmHja0XEmf0NAQ
